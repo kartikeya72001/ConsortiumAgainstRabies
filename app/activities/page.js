@@ -1,4 +1,7 @@
 import Link from 'next/link';
+import { getActivities, youtubeEmbed } from '@/lib/activities';
+
+export const dynamic = 'force-dynamic';
 import { 
   Activity, 
   Calendar, 
@@ -17,7 +20,8 @@ export const metadata = {
   description: 'Explore CARCON 2024 Jammu, World Rabies Day campaigns, pediatric workshops, and state CMEs organized by the Consortium Against Rabies.',
 };
 
-export default function ActivitiesPage() {
+export default async function ActivitiesPage() {
+  const addedActivities = await getActivities();
   const activities = [
     {
       id: 'carcon-2024',
@@ -126,6 +130,18 @@ export default function ActivitiesPage() {
 
         {/* Activities List */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '3rem' }}>
+          {addedActivities.map((act) => {
+            const embed = act.media_type === 'video' ? youtubeEmbed(act.media_url) : null;
+            return (
+              <article key={act.id} className="card" style={{ padding: '2.5rem', background: '#FFFFFF', boxShadow: 'var(--shadow-md)' }}>
+                <h2 style={{ fontSize: '1.65rem', color: 'var(--primary-dark)', fontWeight: 800, marginBottom: '1rem' }}>{act.title}</h2>
+                {act.description && <p style={{ color: 'var(--text-muted)', lineHeight: 1.8, marginBottom: '1rem', whiteSpace: 'pre-wrap' }}>{act.description}</p>}
+                {embed && <iframe src={embed} title={act.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen style={{ width: '100%', maxWidth: 720, aspectRatio: '16 / 9', border: 0, display: 'block', marginBottom: '1rem' }} />}
+                {act.media_type === 'image' && <img src={act.media_url} alt={act.title} loading="lazy" style={{ maxWidth: '100%', maxHeight: 500, display: 'block', marginBottom: '1rem' }} />}
+                <a href={act.media_url} target="_blank" rel="noopener noreferrer">{act.media_type === 'pdf' ? 'Open PDF' : act.media_type === 'video' ? 'Watch video' : 'Open image'} ↗</a>
+              </article>
+            );
+          })}
           {activities.map((act) => (
             <div 
               key={act.id} 

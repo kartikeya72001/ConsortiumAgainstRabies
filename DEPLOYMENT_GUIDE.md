@@ -99,3 +99,9 @@ You do not need AWS S3:
    - If you want automated WebP compression and CDN delivery, sign up for Cloudinary (free) and add:
      - `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` = `your-cloud-name`
    - The utility in `lib/cloudinary.js` handles optimization automatically.
+
+### Activities in the admin portal
+
+Run `activities_migration.sql` once in the Supabase SQL Editor. Set `SUPABASE_SERVICE_ROLE_KEY` as a **server-side** environment variable in the hosting dashboard (never use a `NEXT_PUBLIC_` prefix), then redeploy. This key lets the authenticated server API write activities; the public database policy only allows reads. The migration adds the National Conclave video. If the table is unavailable, the page displays that video as a fallback and editing is unavailable.
+
+In `/admin`, open **Activities**, enter a title, optional description, media type, and an HTTP(S) link, then select **Add activity**. YouTube links appear as embedded videos; other videos and PDFs open from their links. For images, use a direct image URL. For Google Drive PDFs, set sharing to “Anyone with the link.” Entries created here can be edited or deleted from the same tab. The older featured activity cards remain part of the page code.

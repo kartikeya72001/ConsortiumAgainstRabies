@@ -22,6 +22,7 @@ import {
   UserCheck
 } from 'lucide-react';
 import initialMembers from '@/data/members.json';
+import ActivityAdmin from '@/components/ActivityAdmin';
 
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -537,7 +538,7 @@ export default function AdminPage() {
           </div>
 
           <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
-            {adminTab === 'leadership' ? (
+            {adminTab === 'activities' ? null : adminTab === 'leadership' ? (
               <button 
                 type="button"
                 onClick={handleOpenAddLeader} 
@@ -735,9 +736,10 @@ export default function AdminPage() {
             <Award size={16} />
             Executive Leadership ({(leadership?.currentExecutive || []).length})
           </button>
+          <button type="button" onClick={() => setAdminTab('activities')} className={adminTab === 'activities' ? 'btn btn-primary' : 'btn btn-outline'}>Activities</button>
         </div>
 
-        {adminTab === 'applications' ? (
+        {adminTab === 'activities' ? <ActivityAdmin /> : adminTab === 'applications' ? (
           /* ================= APPLICATIONS MANAGEMENT ================= */
           <div className="card" style={{ padding: '1.5rem', background: '#FFFFFF' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
